@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHEV – Handballdag &amp; Chrëschtfeier 2026</title>
+<meta name="theme-color" content="#2a4996">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#2a4996;--blue-d:#1f3877;--yellow:#f0c42d;--cream:#fbf5df;--red:#c8102e;--green:#1f7a3a;--ink:#1b2a55;--muted:#5d6687}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--blue);font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;min-height:100vh;background:var(--cream);box-shadow:0 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
+  header{position:relative;background:var(--blue);color:#fff;padding:22px 20px 26px;text-align:center;overflow:hidden}
+  header .snow{position:absolute;inset:0;pointer-events:none;opacity:.5}
+  header .logo{position:relative;width:190px;height:190px;margin:0 auto 8px;background:#fff;border-radius:50%;box-shadow:0 6px 20px -8px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}header .logo img{width:166px;height:166px;display:block}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
+  h1{margin:6px 0 4px;font-family:Merriweather,Georgia,serif;font-weight:900;font-size:26px;line-height:1.2;color:var(--yellow)}
+  .when{font-family:Merriweather,Georgia,serif;font-weight:300;font-size:16px}
+  .band{background:var(--yellow);padding:16px 20px}
+  .band h2{margin:0 0 8px;font-family:Merriweather,Georgia,serif;font-size:18px;color:var(--blue)}
+  .prog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .prog li{display:flex;gap:12px;align-items:baseline;font-size:14px;line-height:1.4}
+  .prog b{min-width:52px;color:var(--blue);font-size:15px}
+  .prog small{display:block;color:#4a3d10;font-size:12px}
+  .vs{display:flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto;align-self:center}.vs img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain}.vs img.flh{padding:3px}.vs span{font-size:11px;font-weight:700;color:#4a3d10}
+  .xmas{margin-top:12px;background:#fff;border-left:5px solid var(--red);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45}
+  main{padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px}
+  .card{background:#fff;border-radius:14px;padding:18px 16px;box-shadow:0 2px 10px -4px rgba(27,42,85,.25)}
+  .card h2{margin:0 0 4px;font-family:Merriweather,Georgia,serif;font-size:19px;color:var(--blue)}
+  .card p.lead{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.45}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+  label span{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #cfd5e6;border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,73,150,.15)}
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .cats input{position:absolute;opacity:0;pointer-events:none}
+  .cats label{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border:1.5px solid #cfd5e6;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;text-align:center}
+  .cats label .ico{font-size:22px}
+  .cats input:checked + label{border-color:var(--blue);background:#eef2fb;color:var(--blue);box-shadow:0 0 0 3px rgba(42,73,150,.15)}
+  .cats input:focus-visible + label{outline:2px solid var(--blue)}
+  button{margin-top:18px;width:100%;font:inherit;font-weight:700;font-size:16px;padding:13px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  button.sec{background:var(--blue)}
+  .msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.4;display:none}
+  .msg.ok{display:block;background:#e5f4ea;color:#14532d}
+  .msg.err{display:block;background:#fde8e8;color:#8a1020}
+  .group{margin-top:10px}
+  .group h3{margin:0 0 6px;font-size:14px;color:var(--blue);display:flex;justify-content:space-between}
+  .group h3 span{font-weight:600;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:#f1f3f9;border-radius:999px;padding:5px 10px;font-size:13px}
+  .chip i{font-style:normal;color:var(--muted);font-size:11px;margin-left:4px}
+  .empty{font-size:13px;color:var(--muted)}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 30px}
+  .closed{background:#fff4d6;border:1.5px solid var(--yellow);border-radius:10px;padding:12px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="snow" viewBox="0 0 480 330" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#fff"><circle cx="30" cy="40" r="3"/><circle cx="90" cy="120" r="2"/><circle cx="420" cy="60" r="3"/><circle cx="450" cy="190" r="2"/><circle cx="60" cy="250" r="2.5"/><circle cx="380" cy="280" r="3"/><circle cx="150" cy="30" r="2"/><circle cx="330" cy="20" r="2"/><circle cx="20" cy="160" r="2"/><circle cx="465" cy="120" r="2.5"/></g>
+    </svg>
+    <div class="logo"><img src="assets/chev-logo-chreschtdag-600.png" alt="CHEV Handball Diekirch"></div>
+    <div class="kicker">Invitatioun</div>
+    <h1>Handballdag &amp; Chrëschtfeier</h1>
+    <div class="when">Samschdeg, 19. Dezember 2026 · Rout Hal, Diekirch</div>
+  </header>
+
+  <section class="band">
+    <h2>Programm</h2>
+    <ul class="prog">
+      <li><b>15:00</b><div>U15 Jongen: CHEV – HC Standard</div><span class="vs"><img class="flh" src="assets/logo-chev.png" alt="CHEV"><span>vs</span><img class="flh" src="assets/logo-standard.jpg" alt="HC Standard"></span></li>
+      <li><b>18:00</b><div>U17-Nationalekipp Lëtzebuerg – Guinea<small>Réckmatch: Sonndeg, 20. Dezember, um 15:00 Auer an der Rout Hal</small></div><span class="vs"><img class="flh" src="assets/logo-flh.png" alt="FLH"><span>vs</span><img src="assets/logo-guinea.png" alt="Guinea"></span></li>
+      <li><b>20:15</b><div>1. Härenekipp: CHEV – Red Boys Déifferdeng</div><span class="vs"><img class="flh" src="assets/logo-chev.png" alt="CHEV"><span>vs</span><img class="flh" src="assets/logo-redboys.png" alt="Red Boys"></span></li>
+    </ul>
+    <div class="xmas">🎄 <strong>Chrëschtfeier fir eis Spiller/innen a Memberen</strong><br>Am Laf vum Nomëtteg an Owend feiere mir zesummen eng kleng Chrëschtfeier. Mir bidden eng Portioun Chili con Carne an och Chili sin Carne un. Fir de Buffet däerf jiddereen eppes matbréngen: e Snack, eng Zalot oder en Dessert.</div>
+  </section>
+
+  <main>
+    <div class="card" id="formCard">
+      <h2>Umeldung</h2>
+      <p class="lead">All Spiller/innen a Member melle sech w.e.g. <strong>eenzel</strong> un a gi bei der Umeldung un, wat se matbréngen. Fir e puer Spiller/innen (z. B. Geschwëster) de Formulaire w.e.g. fir jidderee nei ausfëllen.<br><span id="deadlineTxt">Umeldung bis de 15. Dezember 2026.</span></p>
+      <div id="closedBox" class="closed" style="display:none">D'Umeldung ass ofgeschloss. Bei Froen: <span class="mailto"></span></div>
+      <form id="f" novalidate>
+        <label for="name">Virnumm an Numm</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
+
+        <label for="team">Equipe <span>(z. B. U15, Dammen 1, Comité)</span></label>
+        <input type="text" id="team" name="team" maxlength="40" required>
+
+        <label>Bréngs du eppes mat? <span>(fräiwëlleg)</span></label>
+        <div class="cats">
+          <input type="radio" name="kategorie" id="k1" value="Snack"><label for="k1"><span class="ico">🥨</span>Snack</label>
+          <input type="radio" name="kategorie" id="k2" value="Zalot"><label for="k2"><span class="ico">🥗</span>Zalot</label>
+          <input type="radio" name="kategorie" id="k3" value="Dessert"><label for="k3"><span class="ico">🍰</span>Dessert</label>
+          <input type="radio" name="kategorie" id="k4" value="Näischt"><label for="k4"><span class="ico">🙌</span>Näischt</label>
+        </div>
+
+        <div id="itemWrap"><label for="item">Wat genee? <span>(z. B. Muffinen, Nuddelzalot)</span></label>
+        <input type="text" id="item" name="item" maxlength="60"></div>
+
+        <label for="email">E-Mail <span>(fakultativ, fir d'Bestätegung)</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="100">
+
+        <button type="submit" id="btn">Umellen</button>
+        <div id="msg" class="msg" role="status"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Dat gëtt et schonn</h2>
+      <p class="lead">Kuck hei, wat schonn ugemellt ass, sou kréie mer eng gutt Mëschung um Buffet.</p>
+      <div id="list"><div class="empty">Lueden…</div></div>
+    </div>
+  </main>
+
+  <footer>CHEV Handball Diekirch · Mir freeën eis op Iech!</footer>
+</div>
+
+<script>
+// Apps-Script-WebApp-URL (no dem Deploy hei antragen)
+const API = 'APPS_SCRIPT_URL_HEI_ANTRAGEN';
+const CONTACT = 'dirkes@yahoo.com'; // TEST
+
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.mailto').forEach(e => e.innerHTML = `<a href="mailto:${CONTACT}">${CONTACT}</a>`);
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function render(entries){
+  const cats = [['Snack','🥨'],['Zalot','🥗'],['Dessert','🍰']];
+  if(!entries.length){ $('list').innerHTML = '<div class="empty">Nach keng Umeldung. Sief déi/den Éischt!</div>'; return; }
+  $('list').innerHTML = cats.map(([c,ico]) => {
+    const items = entries.filter(e => e.kategorie === c);
+    const chips = items.length
+      ? items.map(e => `<span class="chip">${esc(e.item)}<i>${esc(e.team)}</i></span>`).join('')
+      : '<span class="empty">nach näischt</span>';
+    return `<div class="group"><h3>${ico} ${c} <span>${items.length}</span></h3><div class="chips">${chips}</div></div>`;
+  }).join('') + `<p class="empty" style="margin:12px 0 0">Total: ${entries.length} Umeldungen</p>`;
+}
+
+async function load(){
+  try{
+    const r = await fetch(API);
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error||'Feeler');
+    render(d.entries||[]);
+    if(d.closed){ $('f').style.display='none'; $('closedBox').style.display='block'; }
+  }catch(e){
+    $('list').innerHTML = '<div class="empty">D\'Lëscht konnt net geluede ginn.</div>';
+  }
+}
+
+$('f').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const m = $('msg'); m.className='msg';
+  const data = {
+    name: $('name').value.trim(),
+    team: $('team').value.trim(),
+    kategorie: (document.querySelector('input[name=kategorie]:checked')||{}).value || '',
+    item: $('item').value.trim(),
+    email: $('email').value.trim()
+  };
+  const needItem = data.kategorie && data.kategorie !== 'Näischt';
+  if(!needItem) data.item = '';
+  if(!data.name || !data.team || !data.kategorie || (needItem && !data.item)){
+    m.textContent = 'W.e.g. Numm, Equipe a Snack/Zalot/Dessert/Näischt auswielen' + (needItem ? ' a wat genee ausfëllen.' : '.'); m.className='msg err'; return;
+  }
+  if(data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
+    m.textContent = 'D\'E-Mail-Adress schéngt net ze stëmmen.'; m.className='msg err'; return;
+  }
+  $('btn').disabled = true; $('btn').textContent = 'Gëtt geschéckt…';
+  try{
+    const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
+    const d = await r.json();
+    if(!d.ok){ m.textContent = (d.error||'Feeler') + '.'; m.className='msg err'; $('btn').textContent='Umellen'; return; }
+    m.innerHTML = `Merci, <strong>${esc(data.name)}</strong>! Du bass ugemellt` + (needItem ? ` a bréngs mat: ${esc(data.kategorie)} – ${esc(data.item)}.` : '.') + (data.email ? ' Eng Bestätegung ass ënnerwee.' : '');
+    m.className = 'msg ok';
+    $('f').reset(); toggleItem();
+    $('btn').textContent = 'Nach eng Persoun umellen';
+    render(d.entries||[]);
+  }catch(e){
+    m.textContent = 'Et ass e Feeler geschitt: ' + e.message + '. Probéier w.e.g. nach eng Kéier.';
+    m.className = 'msg err';
+    $('btn').textContent = 'Umellen';
+  }finally{ $('btn').disabled = false; }
+});
+
+function toggleItem(){
+  const k=(document.querySelector('input[name=kategorie]:checked')||{}).value;
+  $('itemWrap').style.display = k==='Näischt' ? 'none' : '';
+}
+document.querySelectorAll('input[name=kategorie]').forEach(r=>r.addEventListener('change',toggleItem));
+load();
+</script>
+</body>
+</html>
