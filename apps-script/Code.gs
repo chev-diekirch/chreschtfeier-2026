@@ -118,7 +118,7 @@ function sendMails_(r) {
         '18:00 Auer – U17-Nationalekipp Lëtzebuerg – Guinea\n' +
         '20:15 Auer – 1. Härenekipp: CHEV – Red Boys Déifferdeng\n' +
         'Am Laf vum Nomëtteg an Owend: Chrëschtfeier fir eis Spiller/innen a Memberen\n' +
-        'Et gëtt gratis eng Portioun Chili con Carne oder Chili sin Carne.\n\n' +
+        'Et gëtt eng Portioun Chili con Carne oder Chili sin Carne.\n\n' +
         'Bei Froen äntwer einfach op dës Mail.\n\n' +
         'Bis geschwënn!\nCHEV Handball Diekirch'
     });
