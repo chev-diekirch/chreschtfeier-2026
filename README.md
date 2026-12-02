@@ -9,4 +9,4 @@ Säit: https://chev-diekirch.github.io/chreschtfeier-2026/
 4. An `index.html` `APPS_SCRIPT_URL_HEI_ANTRAGEN` duerch déi URL ersetzen.
 5. GitHub Pages aschalten (Settings → Pages → Branch `main`, Ordner `/root`).
 
-Mailadressen a Delai uewen am `CONFIG` vun `Code.gs` änneren (Test: dirkes@yahoo.com → spéider déi definitiv Adress).
+Mailadressen a Delai uewen am `CONFIG` vun `Code.gs` änneren (manifestations@chev.lu).

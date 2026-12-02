@@ -12,8 +12,8 @@
 
 const CONFIG = {
   SHEET_NAME: 'Umeldungen',
-  ADMIN_EMAIL: 'dirkes@yahoo.com',   // TEST – spéider op manifestations@chev.lu ëmstellen
-  REPLY_TO: 'dirkes@yahoo.com',      // TEST – spéider op manifestations@chev.lu ëmstellen
+  ADMIN_EMAIL: 'manifestations@chev.lu',
+  REPLY_TO: 'manifestations@chev.lu',
   SITE_URL: 'https://chev-diekirch.github.io/chreschtfeier-2026/',
   DEADLINE: '2026-12-15T23:59:59+01:00',     // no dësem Zäitpunkt ass d'Umeldung zou
   KATEGORIEN: ['Snack', 'Zalot', 'Dessert', 'Näischt'],
