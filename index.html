@@ -87,6 +87,12 @@
   </section>
 
   <main>
+    <div class="card" id="cancelCard" style="display:none">
+      <h2>Ofmellen</h2>
+      <div id="cancelBody" class="empty">Lueden…</div>
+      <button type="button" id="cancelBtn" style="display:none">Jo, ech mellen mech of</button>
+      <div id="cancelMsg" class="msg" role="status"></div>
+    </div>
     <div class="card" id="formCard">
       <h2>Umeldung</h2>
       <p class="lead">All Spiller/innen a Member melle sech w.e.g. <strong>eenzel</strong> un a gi bei der Umeldung un, wat se matbréngen. Fir e puer Spiller/innen (z. B. Geschwëster) de Formulaire w.e.g. fir jidderee nei ausfëllen.<br><span id="deadlineTxt">Umeldung bis de 15. Dezember 2026.</span></p>
@@ -120,6 +126,7 @@
         <button type="submit" id="btn">Umellen</button>
         <div id="msg" class="msg" role="status"></div>
       </form>
+      <p class="empty" style="margin:14px 0 0">Du kanns net kommen? An der Bestätegungsmail ass e Link fir dech ofzemellen. Ouni E-Mail: schreif un <span class="mailto"></span>.</p>
     </div>
 
     <div class="card">
@@ -212,6 +219,40 @@ function toggleTeam(){
   if(aner) $('teamOther').focus();
 }
 $('team').addEventListener('change',toggleTeam);
+const cancelId = new URLSearchParams(location.search).get('ofmellen');
+async function initCancel(){
+  $('formCard').style.display='none';
+  $('cancelCard').style.display='block';
+  $('cancelCard').scrollIntoView();
+  try{
+    const r = await fetch(API + '?id=' + encodeURIComponent(cancelId));
+    const d = await r.json();
+    if(!d.ok){ $('cancelBody').textContent = (d.error||'Feeler') + '.'; return; }
+    const e = d.entry;
+    if(e.cancelled){ $('cancelBody').innerHTML = `<strong>${esc(e.name)}</strong> ass schonn ofgemellt.`; return; }
+    $('cancelBody').innerHTML = `Umeldung: <strong>${esc(e.name)}</strong> (${esc(e.team)})` +
+      (e.item ? `<br>Bréngt mat: ${esc(e.kategorie)} – ${esc(e.item)}` : '') +
+      `<br><br>Wëlls du dës Umeldung wierklech ofmellen?`;
+    $('cancelBtn').style.display='block';
+  }catch(err){ $('cancelBody').textContent = "D'Umeldung konnt net geluede ginn."; }
+}
+$('cancelBtn').addEventListener('click', async () => {
+  const m = $('cancelMsg'); m.className='msg';
+  $('cancelBtn').disabled = true; $('cancelBtn').textContent = 'Gëtt ofgemellt…';
+  try{
+    const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'cancel', id: cancelId})});
+    const d = await r.json();
+    if(!d.ok){ m.textContent = (d.error||'Feeler') + '.'; m.className='msg err'; $('cancelBtn').disabled=false; $('cancelBtn').textContent='Jo, ech mellen mech of'; return; }
+    $('cancelBtn').style.display='none';
+    m.innerHTML = 'Du bass ofgemellt. Schued! <a href="./">Nees umellen</a>';
+    m.className='msg ok';
+    load();
+  }catch(err){
+    m.textContent = 'Et ass e Feeler geschitt. Probéier w.e.g. nach eng Kéier.'; m.className='msg err';
+    $('cancelBtn').disabled=false; $('cancelBtn').textContent='Jo, ech mellen mech of';
+  }
+});
+if(cancelId) initCancel();
 load();
 </script>
 </body>
