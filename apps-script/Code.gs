@@ -216,12 +216,12 @@ function writeListSheet_() {
     [CONFIG.EVENT_DATUM + ' · ' + CONFIG.EVENT_PLAZ, '', '', '', ''],
     ['Stand: ' + stand, '', '', '', ''],
     ['', '', '', '', ''],
-    ['Ugemellt', s.total, '', '', ''],
-    ['Snack', s.snack, '', '', ''],
-    ['Zalot', s.zalot, '', '', ''],
-    ['Dessert', s.dessert, '', '', ''],
-    ['Näischt', s.naischt, '', '', ''],
-    ['Ofgemellt', s.ofgemellt, '', '', ''],
+    ['', 'Ugemellt', s.total, '', ''],
+    ['', 'Snack', s.snack, '', ''],
+    ['', 'Zalot', s.zalot, '', ''],
+    ['', 'Dessert', s.dessert, '', ''],
+    ['', 'Näischt', s.naischt, '', ''],
+    ['', 'Ofgemellt', s.ofgemellt, '', ''],
     ['', '', '', '', ''],
     ['Nr.', 'Numm', 'Equipe', 'Bréngt mat', 'Wat']
   ];
@@ -234,9 +234,9 @@ function writeListSheet_() {
 
   sh.getRange(1, 1).setFontSize(14).setFontWeight('bold').setFontColor('#2a4996');
   sh.getRange(2, 1, 2, 1).setFontColor('#5d6687');
-  sh.getRange(5, 1, 1, 2).setFontWeight('bold').setFontSize(12);
-  sh.getRange(5, 1, 6, 2).setBackground('#fbf5df');
-  sh.getRange(5, 2, 6, 1).setHorizontalAlignment('left');
+  sh.getRange(5, 2, 1, 2).setFontWeight('bold').setFontSize(12);
+  sh.getRange(5, 2, 6, 2).setBackground('#fbf5df');
+  sh.getRange(5, 3, 6, 1).setHorizontalAlignment('left');
   sh.getRange(head.length, 1, 1, 5).setFontWeight('bold').setBackground('#2a4996').setFontColor('#ffffff');
   if (rows.length) sh.getRange(head.length + 1, 1, rows.length, 1).setHorizontalAlignment('left');
   [50, 200, 120, 100, 220].forEach((w, i) => sh.setColumnWidth(i + 1, w));
