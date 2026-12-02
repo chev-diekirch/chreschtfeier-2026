@@ -99,8 +99,9 @@
         <select id="team" name="team" required>
           <option value="" disabled selected>– Equipe auswielen –</option>
           <optgroup label="Equipen"><option>Hären</option><option>Dammen</option><option>U17</option><option>U15</option><option>U13</option><option>U11</option><option>U9</option><option>U7 – Wibbelgrupp</option></optgroup>
-          <optgroup label="Anerer"><option>Trainer/in</option><option>Comité</option><option>Aner Member</option></optgroup>
+          <optgroup label="Anerer"><option>Trainer/in</option><option>Comité</option><option value="__aner">Aneres (selwer aginn)…</option></optgroup>
         </select>
+        <input type="text" id="teamOther" maxlength="40" placeholder="W.e.g. aginn" style="display:none;margin-top:8px">
 
         <label>Bréngs du eppes mat? <span>(fräiwëlleg)</span></label>
         <div class="cats">
@@ -170,7 +171,7 @@ $('f').addEventListener('submit', async ev => {
   const m = $('msg'); m.className='msg';
   const data = {
     name: $('name').value.trim(),
-    team: ($('team').value||'').trim(),
+    team: ($('team').value==='__aner' ? $('teamOther').value : ($('team').value||'')).trim(),
     kategorie: (document.querySelector('input[name=kategorie]:checked')||{}).value || '',
     item: $('item').value.trim(),
     email: $('email').value.trim()
@@ -190,7 +191,7 @@ $('f').addEventListener('submit', async ev => {
     if(!d.ok){ m.textContent = (d.error||'Feeler') + '.'; m.className='msg err'; $('btn').textContent='Umellen'; return; }
     m.innerHTML = `Merci, <strong>${esc(data.name)}</strong>! Du bass ugemellt` + (needItem ? ` a bréngs mat: ${esc(data.kategorie)} – ${esc(data.item)}.` : '.') + (data.email ? ' Eng Bestätegung ass ënnerwee.' : '');
     m.className = 'msg ok';
-    $('f').reset(); toggleItem();
+    $('f').reset(); toggleItem(); toggleTeam();
     $('btn').textContent = 'Nach eng Persoun umellen';
     render(d.entries||[]);
   }catch(e){
@@ -205,6 +206,12 @@ function toggleItem(){
   $('itemWrap').style.display = k==='Näischt' ? 'none' : '';
 }
 document.querySelectorAll('input[name=kategorie]').forEach(r=>r.addEventListener('change',toggleItem));
+function toggleTeam(){
+  const aner = $('team').value==='__aner';
+  $('teamOther').style.display = aner ? '' : 'none';
+  if(aner) $('teamOther').focus();
+}
+$('team').addEventListener('change',toggleTeam);
 load();
 </script>
 </body>
