@@ -26,6 +26,7 @@ const CONFIG = {
 const HEADERS = ['Zäitstempel', 'Numm', 'Equipe', 'Kategorie', 'Wat', 'E-Mail', 'Status', 'ID'];
 const COL = { TS: 1, NAME: 2, TEAM: 3, KAT: 4, ITEM: 5, EMAIL: 6, STATUS: 7, ID: 8 };
 const OFGEMELLT = 'ofgemellt';
+const LIST_SHEET = 'Lëscht';
 
 /** Eemol manuell ausféieren (an no all Code-Update nach eng Kéier): Tabell + Berechtegungen. */
 function setup() {
@@ -36,6 +37,10 @@ function setup() {
   sh.getRange('A:A').setNumberFormat('dd.MM.yyyy HH:mm');
   [140, 180, 110, 90, 200, 200, 150, 90].forEach((w, i) => sh.setColumnWidth(i + 1, w));
   sh.hideColumns(COL.ID);
+  writeListSheet_();
+  ss.getSheets().forEach(s => {
+    if (s.getName() !== CONFIG.SHEET_NAME && s.getName() !== LIST_SHEET && s.getLastRow() === 0) ss.deleteSheet(s);
+  });
   // Berechtegung fir de PDF/Excel-Export ufroen
   DriveApp.getFileById(ss.getId()).getName();
   UrlFetchApp.getRequest(CONFIG.SITE_URL);
@@ -184,23 +189,70 @@ function sendAdmin_(subject, body) {
   MailApp.sendEmail(mail);
 }
 
-function summary_() {
-  const active = allRows_().filter(r => !isCancelled_(r));
+function stats_() {
+  const all = allRows_();
+  const active = all.filter(r => !isCancelled_(r));
   const c = k => active.filter(r => String(r[COL.KAT - 1]) === k).length;
-  return 'Stand: ' + active.length + ' Umeldungen (Snack ' + c('Snack') + ', Zalot ' + c('Zalot') +
-    ', Dessert ' + c('Dessert') + ', näischt ' + c('Näischt') + ')\n';
+  return { total: active.length, snack: c('Snack'), zalot: c('Zalot'), dessert: c('Dessert'),
+           naischt: c('Näischt'), ofgemellt: all.length - active.length, active: active };
+}
+
+function summary_() {
+  const s = stats_();
+  return 'Ugemellt: ' + s.total + ' Persounen\n' +
+    '  Snack: ' + s.snack + ' · Zalot: ' + s.zalot + ' · Dessert: ' + s.dessert + ' · Näischt: ' + s.naischt + '\n' +
+    (s.ofgemellt ? 'Ofgemellt: ' + s.ofgemellt + '\n' : '');
+}
+
+/** Schreift d'Blat „Lëscht“ (Iwwersiicht + aktiv Umeldungen) – dat gëtt als PDF/Excel geschéckt. */
+function writeListSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(LIST_SHEET) || ss.insertSheet(LIST_SHEET, 0);
+  const s = stats_();
+  sh.clear();
+  const stand = Utilities.formatDate(new Date(), CONFIG.TZ, 'dd.MM.yyyy HH:mm');
+  const head = [
+    [CONFIG.EVENT_TITEL + ' – Umeldungen', '', '', '', ''],
+    [CONFIG.EVENT_DATUM + ' · ' + CONFIG.EVENT_PLAZ, '', '', '', ''],
+    ['Stand: ' + stand, '', '', '', ''],
+    ['', '', '', '', ''],
+    ['Ugemellt', s.total, '', '', ''],
+    ['Snack', s.snack, '', '', ''],
+    ['Zalot', s.zalot, '', '', ''],
+    ['Dessert', s.dessert, '', '', ''],
+    ['Näischt', s.naischt, '', '', ''],
+    ['Ofgemellt', s.ofgemellt, '', '', ''],
+    ['', '', '', '', ''],
+    ['Nr.', 'Numm', 'Equipe', 'Bréngt mat', 'Wat']
+  ];
+  sh.getRange(1, 1, head.length, 5).setValues(head);
+  const rows = s.active
+    .slice()
+    .sort((a, b) => String(a[COL.TEAM - 1]).localeCompare(String(b[COL.TEAM - 1])) || String(a[COL.NAME - 1]).localeCompare(String(b[COL.NAME - 1])))
+    .map((r, i) => [i + 1, r[COL.NAME - 1], r[COL.TEAM - 1], r[COL.KAT - 1], r[COL.ITEM - 1]]);
+  if (rows.length) sh.getRange(head.length + 1, 1, rows.length, 5).setValues(rows);
+
+  sh.getRange(1, 1).setFontSize(14).setFontWeight('bold').setFontColor('#2a4996');
+  sh.getRange(2, 1, 2, 1).setFontColor('#5d6687');
+  sh.getRange(5, 1, 1, 2).setFontWeight('bold').setFontSize(12);
+  sh.getRange(5, 1, 6, 2).setBackground('#fbf5df');
+  sh.getRange(5, 2, 6, 1).setHorizontalAlignment('left');
+  sh.getRange(head.length, 1, 1, 5).setFontWeight('bold').setBackground('#2a4996').setFontColor('#ffffff');
+  if (rows.length) sh.getRange(head.length + 1, 1, rows.length, 1).setHorizontalAlignment('left');
+  [50, 200, 120, 100, 220].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  return sh;
 }
 
 function exportBlobs_() {
-  SpreadsheetApp.flush();
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sh = getSheet_();
+  const sh = writeListSheet_();
+  SpreadsheetApp.flush();
   const base = 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/export?gid=' + sh.getSheetId();
   const opt = { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true };
   const stamp = Utilities.formatDate(new Date(), CONFIG.TZ, 'yyyy-MM-dd_HH-mm');
   const name = 'Umeldungen_Chreschtfeier_' + stamp;
 
-  const pdfRes = UrlFetchApp.fetch(base + '&format=pdf&size=A4&portrait=false&fitw=true&gridlines=true' +
+  const pdfRes = UrlFetchApp.fetch(base + '&format=pdf&size=A4&portrait=true&fitw=true&gridlines=false' +
     '&sheetnames=false&printtitle=false&pagenum=CENTER&fzr=true&top_margin=0.5&bottom_margin=0.5&left_margin=0.5&right_margin=0.5', opt);
   const xlsRes = UrlFetchApp.fetch(base + '&format=xlsx', opt);
   if (pdfRes.getResponseCode() !== 200 || xlsRes.getResponseCode() !== 200) {
