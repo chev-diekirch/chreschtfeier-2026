@@ -120,13 +120,13 @@
         <div id="itemWrap"><label for="item">Wat genee? <span>(z. B. Muffinen, Nuddelzalot)</span></label>
         <input type="text" id="item" name="item" maxlength="60"></div>
 
-        <label for="email">E-Mail <span>(fakultativ, fir d'Bestätegung)</span></label>
-        <input type="email" id="email" name="email" autocomplete="email" maxlength="100">
+        <label for="email">E-Mail</label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="100" required>
 
         <button type="submit" id="btn">Umellen</button>
         <div id="msg" class="msg" role="status"></div>
       </form>
-      <p class="empty" style="margin:14px 0 0">Du kanns net kommen? An der Bestätegungsmail ass e Link fir dech ofzemellen. Ouni E-Mail: schreif un <span class="mailto"></span>.</p>
+      <p class="empty" style="margin:14px 0 0">Du kanns net kommen? An der Bestätegungsmail ass e Link fir dech ofzemellen.</p>
     </div>
 
     <div class="card">
@@ -188,8 +188,8 @@ $('f').addEventListener('submit', async ev => {
   if(!data.name || !data.team || !data.kategorie || (needItem && !data.item)){
     m.textContent = 'W.e.g. Numm, Equipe a Snack/Zalot/Dessert/Näischt auswielen' + (needItem ? ' a wat genee ausfëllen.' : '.'); m.className='msg err'; return;
   }
-  if(data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
-    m.textContent = 'D\'E-Mail-Adress schéngt net ze stëmmen.'; m.className='msg err'; return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
+    m.textContent = data.email ? 'D\'E-Mail-Adress schéngt net ze stëmmen.' : 'W.e.g. eng E-Mail-Adress aginn.'; m.className='msg err'; return;
   }
   $('btn').disabled = true; $('btn').textContent = 'Gëtt geschéckt…';
   try{

@@ -80,7 +80,7 @@ function register_(d) {
   if (!name || !team) return json_({ ok: false, error: 'Numm an Equipe feelen' });
   if (CONFIG.KATEGORIEN.indexOf(kategorie) === -1) return json_({ ok: false, error: 'Ongülteg Kategorie' });
   if (kategorieNeedsItem_(kategorie) && !item) return json_({ ok: false, error: '"Wat genee" feelt' });
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json_({ ok: false, error: 'Ongülteg E-Mail' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json_({ ok: false, error: email ? 'Ongülteg E-Mail' : 'E-Mail feelt' });
 
   const id = Utilities.getUuid().replace(/-/g, '').slice(0, 16);
   const lock = LockService.getScriptLock();
