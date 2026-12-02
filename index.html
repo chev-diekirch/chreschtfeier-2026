@@ -155,7 +155,8 @@ function render(entries){
   $('list').innerHTML = cats.map(([c,ico]) => {
     const items = entries.filter(e => e.kategorie === c);
     const chips = items.length
-      ? items.map(e => `<span class="chip">${esc(e.item)}<i>${esc(e.team)}</i></span>`).join('')
+      ? Object.values(items.reduce((m,e) => { const k=e.item.trim().toLowerCase(); (m[k]=m[k]||{item:e.item.trim(),n:0}).n++; return m; }, {}))
+          .map(g => `<span class="chip">${esc(g.item)}${g.n>1 ? `<i>×${g.n}</i>` : ''}</span>`).join('')
       : '<span class="empty">nach näischt</span>';
     return `<div class="group"><h3>${ico} ${c} <span>${items.length}</span></h3><div class="chips">${chips}</div></div>`;
   }).join('') + `<p class="empty" style="margin:12px 0 0">Total: ${entries.length} Umeldungen</p>`;
