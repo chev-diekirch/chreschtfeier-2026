@@ -36,8 +36,11 @@
   .card p.lead{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.45}
   label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
   label span{font-weight:400;color:var(--muted)}
-  input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #cfd5e6;border-radius:10px;background:#fff;color:var(--ink)}
-  input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,73,150,.15)}
+  input[type=text],input[type=email],select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #cfd5e6;border-radius:10px;background:#fff;color:var(--ink)}
+  select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a4996' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px}
+  select:invalid{color:#6b7493}
+  option{color:#1b2a55}
+  input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,73,150,.15)}
   .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .cats input{position:absolute;opacity:0;pointer-events:none}
   .cats label{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border:1.5px solid #cfd5e6;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;text-align:center}
@@ -92,8 +95,12 @@
         <label for="name">Virnumm an Numm</label>
         <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
 
-        <label for="team">Equipe <span>(z. B. U15, Dammen 1, Comité)</span></label>
-        <input type="text" id="team" name="team" maxlength="40" required>
+        <label for="team">Equipe</label>
+        <select id="team" name="team" required>
+          <option value="" disabled selected>– Equipe auswielen –</option>
+          <optgroup label="Equipen"><option>Hären 1</option><option>Hären 2</option><option>Dammen 1</option><option>Dammen 2</option><option>U17 Jongen</option><option>U17 Meedercher</option><option>U15 Jongen</option><option>U13 Jongen</option><option>U13 Mixte</option><option>U11 Mixte Elite</option><option>U11 Mixte Espoirs</option><option>U9 Mixte</option><option>U7 Mixte – Wibbelgrupp</option></optgroup>
+          <optgroup label="Anerer"><option>Trainer/in</option><option>Comité</option><option>Aner Member</option></optgroup>
+        </select>
 
         <label>Bréngs du eppes mat? <span>(fräiwëlleg)</span></label>
         <div class="cats">
@@ -163,7 +170,7 @@ $('f').addEventListener('submit', async ev => {
   const m = $('msg'); m.className='msg';
   const data = {
     name: $('name').value.trim(),
-    team: $('team').value.trim(),
+    team: ($('team').value||'').trim(),
     kategorie: (document.querySelector('input[name=kategorie]:checked')||{}).value || '',
     item: $('item').value.trim(),
     email: $('email').value.trim()
