@@ -164,7 +164,7 @@ function sendConfirmation_(r) {
       '18:00 Auer – U17-Nationalekipp Lëtzebuerg – Guinea\n' +
       '20:15 Auer – 1. Härenekipp: CHEV – Red Boys Déifferdeng\n' +
       'Am Laf vum Nomëtteg an Owend: Chrëschtfeier fir eis Spiller/innen a lizenzéiert Memberen\n' +
-      'Et gëtt eng Portioun Chili con Carne oder sin Carne vum Veräin offréiert.\n\n' +
+      'Jiddereen ass wëllkomm! Eis Spiller/innen a lizenzéiert Memberen kréien eng Portioun Chili con Carne oder sin Carne vum Veräin offréiert.\n\n' +
       'Du kanns net kommen? Hei kanns de dech ofmellen:\n' +
       CONFIG.SITE_URL + '?ofmellen=' + r.id + '\n\n' +
       'Bei Froen äntwer einfach op dës Mail.\n\n' +
